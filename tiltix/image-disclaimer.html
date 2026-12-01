@@ -1,128 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tiltix — Image Disclaimer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0e1420; --card: #161e2d; --text: #dfe6f2; --muted: #93a0b5;
-    --accent: #5fd0e6; --gold: #e8c46a; --line: #26324a;
+    --bg: #12141c;
+    --panel: #1a1d29;
+    --panel-line: #2a2e3d;
+    --text: #f2f0ea;
+    --muted: #9a9bae;
+    --coral: #ff6b5b;
+    --gold: #ffc145;
+    --mint: #2fe6b4;
+    --violet: #8c7cff;
   }
-  @media (prefers-color-scheme: light) {
-    :root { --bg: #f4f6fa; --card: #ffffff; --text: #1b2433; --muted: #5d6b82;
-            --accent: #0b7f95; --gold: #8a6a12; --line: #dde3ee; }
-  }
+
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
-  nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; margin-bottom: 18px; }
-  nav a { color: var(--accent); text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  nav a.current { color: var(--muted); pointer-events: none; }
-  h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: .02em; }
-  h1 span { color: var(--gold); }
-  .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
-  h2 { font-size: 19px; margin: 28px 0 8px; color: var(--accent); }
-  p, li { margin: 8px 0; }
-  ul { padding-left: 22px; }
-  .callout { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold);
-             border-radius: 8px; padding: 14px 16px; margin: 18px 0; }
-  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  a { color: var(--mint); text-decoration-color: rgba(47,230,180,0.4); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--mint); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .topnav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 24px 0;
+  }
+
+  .topnav a {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--panel-line);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .topnav a.active {
+    color: var(--bg);
+    background: var(--mint);
+    border-color: var(--mint);
+  }
+
+  .topnav a:not(.active):hover { color: var(--text); border-color: var(--muted); }
+
+  .hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 40px;
+    text-align: center;
+  }
+
+  .stack {
+    display: inline-flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .stack .block {
+    height: 16px;
+    border-radius: 5px;
+  }
+
+  .stack .b1 { width: 92px; background: var(--coral); }
+  .stack .b2 { width: 78px; background: var(--gold); transform: translateX(6px); }
+  .stack .b3 { width: 64px; background: var(--mint); transform: translateX(-8px); }
+  .stack .b4 { width: 46px; background: var(--violet); transform: translateX(10px) rotate(-3deg); }
+
+  h1.wordmark {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin: 0 0 18px;
+  }
+
+  .meta-line {
+    display: inline-flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  section { margin-top: 44px; }
+
+  .marker {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    margin-right: 10px;
+    transform: translateY(1px);
+  }
+
+  h2 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    margin: 0 0 14px;
+  }
+
+  section:nth-of-type(4n+1) h2 .marker { background: var(--coral); }
+  section:nth-of-type(4n+2) h2 .marker { background: var(--gold); }
+  section:nth-of-type(4n+3) h2 .marker { background: var(--mint); }
+  section:nth-of-type(4n+4) h2 .marker { background: var(--violet); }
+
+  p, li { color: #d9d8e2; max-width: 62ch; }
+
+  ul { padding-left: 22px; margin: 10px 0; }
+  li { margin-bottom: 8px; }
+
+  .callout {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-left: 3px solid var(--mint);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: #cfd0dc;
+  }
+
+  .callout strong { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--panel-line);
+    text-align: center;
+    padding: 32px 24px 48px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  footer .brand {
+    font-family: 'Baloo 2', sans-serif;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  .hero.home { padding-top: 48px; }
+  .tagline { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--gold); font-size: clamp(1.3rem, 4vw, 1.7rem); margin: 0 0 14px; }
+  .lead { color: #d9d8e2; max-width: 52ch; margin: 0 auto 26px; font-size: 1.05rem; }
+  .btn { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--bg); background: var(--mint); text-decoration: none; padding: 12px 28px; border-radius: 999px; }
+  .btn:hover { filter: brightness(1.08); }
+  .soon { display: block; margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
+  main.wide { max-width: 900px; }
+  main.wide p, main.wide li { max-width: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; padding: 16px 18px; }
+  .card h3 { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.08rem; margin: 0 0 6px; }
+  .card p { margin: 0; font-size: 0.93rem; color: #cfd0dc; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; padding: 16px 18px; margin: 0; max-width: none; }
+  .steps li::before { content: counter(s); display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--gold); color: var(--bg); font-family: 'Baloo 2', sans-serif; font-weight: 800; margin-bottom: 8px; }
+  .steps strong { display: block; font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; margin-bottom: 4px; }
+  .steps span { color: #cfd0dc; font-size: 0.93rem; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .shots img { height: 380px; width: auto; border-radius: 14px; border: 1px solid var(--panel-line); flex: 0 0 auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { border: 1px solid var(--panel-line); border-radius: 999px; padding: 8px 18px; text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 600; color: var(--text); }
+  .links a:hover { border-color: var(--mint); color: var(--mint); }
+  .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--panel-line); vertical-align: top; color: #d9d8e2; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; font-family: 'Baloo 2', sans-serif; }
   tr:last-child td { border-bottom: none; }
-  #lm-status { color: var(--muted); font-size: 14px; margin: 8px 0; }
-  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
-           color: var(--muted); font-size: 13px; }
-  a { color: var(--accent); }
+  #lm-status { color: var(--muted); font-size: 0.9rem; margin: 8px 0; }
+  main.wide-table { max-width: 900px; }
+
+  .topnav { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }
+  .topnav a { white-space: nowrap; padding: 7px 14px; font-size: 0.88rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<nav>
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms of Service</a>
-  <a class="current" href="image-disclaimer.html">Image Disclaimer</a>
-</nav>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="image-disclaimer.html" class="active">Image Disclaimer</a>
+  </nav>
 
-<h1>Tilt<span>ix</span></h1>
-<div class="sub">Image Disclaimer · Effective [Nov 2, 2026] · By GoldLine Studios</div>
+  <div class="hero">
+    <div class="stack">
+      <div class="block b1"></div>
+      <div class="block b2"></div>
+      <div class="block b3"></div>
+      <div class="block b4"></div>
+    </div>
+    <h1 class="wordmark">Tiltix</h1>
+    <p class="doc-title">Image Disclaimer</p>
+    <div class="meta-line">
+      <span>Effective date: December 01, 2026</span>
+      <span>·</span>
+      <span>By GoldLine Studios</span>
+    </div>
+  </div>
 
-<div class="callout">
-  The landmark images in Tiltix are <strong>AI-generated artistic illustrations</strong>.
+  <main class="wide-table">
+    <div class="callout">The landmark images in Tiltix are <strong>AI-generated artistic illustrations</strong>.
   They are not photographs or original artworks of the real places. Tiltix gives no licence or
-  permission for any use of them, and any use is entirely at your own risk.
-</div>
+  permission for any use of them, and any use is entirely at your own risk.</div>
 
-<h2>1. What these images are</h2>
-<p>The landmark pictures shown in Tiltix, including the gallery and the images that can be saved with
+    <section>
+      <h2><span class="marker"></span>1. What these images are</h2>
+      <p>The landmark pictures shown in Tiltix, including the gallery and the images that can be saved with
 Tiltix Pro, are artistic illustrations created with the help of artificial intelligence for use inside the game.
 They are not photographs, official pictures or original works of art of the real places.</p>
+    </section>
 
-<h2>2. Accuracy</h2>
-<p>Because the images are AI-generated and artistic, they may differ from the real places in structure,
+    <section>
+      <h2><span class="marker"></span>2. Accuracy</h2>
+      <p>Because the images are AI-generated and artistic, they may differ from the real places in structure,
 shape, colour, proportions, height, surroundings, text, lighting and other details, and may contain small
 mistakes. Heights and other facts shown in the game are for play and general interest only. Do not treat
 any image or figure as an accurate picture or reference of a real place.</p>
+    </section>
 
-<h2>3. No rights and no licence</h2>
-<p>GoldLine Developers and GoldLine Studios do not own the rights to the real places, buildings, monuments,
+    <section>
+      <h2><span class="marker"></span>3. No rights and no licence</h2>
+      <p>GoldLine Developers and GoldLine Studios do not own the rights to the real places, buildings, monuments,
 natural features, names or marks that the images depict, and these images are not endorsed by, connected
 with or approved by their owners, managers or authorities. We do not give any licence, permission, warranty
 or assurance about any use of these images, whether personal, social or commercial. Every image is provided
 &ldquo;as is&rdquo;.</p>
+    </section>
 
-<h2>4. Your use is at your own risk</h2>
-<p>If you save, download, screenshot, share, publish, print or otherwise use any landmark image from Tiltix,
+    <section>
+      <h2><span class="marker"></span>4. Your use is at your own risk</h2>
+      <p>If you save, download, screenshot, share, publish, print or otherwise use any landmark image from Tiltix,
 for personal, social or commercial purposes, you do so entirely at your own risk and responsibility.
 You are responsible for checking whether your use is allowed where you live and for the way you use an image.</p>
 <p>GoldLine Developers and GoldLine Studios are not responsible for anything that happens outside the game,
 including any claim, loss, damage, complaint or dispute that arises from your use of an image. By tapping
 &ldquo;Accept and save&rdquo; in the game, or by otherwise using an image, you accept this Image Disclaimer
 and the <a href="terms.html">Terms of Service</a>.</p>
+    </section>
 
-<h2>5. Changes and removal</h2>
-<p>We may change, replace or remove any image, and the option to download any image, at any time and
+    <section>
+      <h2><span class="marker"></span>5. Changes and removal</h2>
+      <p>We may change, replace or remove any image, and the option to download any image, at any time and
 without notice, for example after a rights, accuracy, safety or quality concern, or to comply with a request.
 The availability of an image or of the download option for it is not guaranteed, including for Tiltix Pro
-players.</p>
+players. Some images become available in the gallery only after a number of games have been played, and Tiltix Pro
+unlocks all landmark images in the gallery; this does not give you any licence to use them.</p>
+    </section>
 
-<h2>6. Our own artwork</h2>
-<p>All other artwork in Tiltix, including fictional images, block styles, backgrounds, icons, logos and
+    <section>
+      <h2><span class="marker"></span>6. Our own artwork</h2>
+      <p>All other artwork in Tiltix, including fictional images, block styles, backgrounds, icons, logos and
 designs, belongs to GoldLine Developers and GoldLine Studios. You may not copy, modify, sell, use
 commercially, or use it in a disrespectful, offensive, hateful or misleading way. Using the game does not
 transfer any rights in this artwork to you.</p>
+    </section>
 
-<h2>7. Screenshots and recordings</h2>
-<p>Screenshots, videos and other captures of the game, including of the landmark images, are covered by this
+    <section>
+      <h2><span class="marker"></span>7. Screenshots and recordings</h2>
+      <p>Screenshots, videos and other captures of the game, including of the landmark images, are covered by this
 Image Disclaimer in the same way as saved images. Your use of them is at your own risk, and our own artwork
 in them stays subject to section 6.</p>
+    </section>
 
-<h2>8. Concerns and removal requests</h2>
-<p>If you are the owner or representative of a place shown in Tiltix, or you believe an image is inaccurate
+    <section>
+      <h2><span class="marker"></span>8. Concerns and removal requests</h2>
+      <p>If you are the owner or representative of a place shown in Tiltix, or you believe an image is inaccurate
 or should not be shown, please tell us at
 <a href="mailto:getgoldline@gmail.com">getgoldline@gmail.com</a> and we will look into it promptly.</p>
+    </section>
 
-<h2>9. Landmark list</h2>
-<p>The table below lists the landmarks shown in the game. Every landmark image is an AI-generated artistic
+    <section>
+      <h2><span class="marker"></span>9. Landmark list</h2>
+      <p>The table below lists the landmarks shown in the game. Every landmark image is an AI-generated artistic
 illustration, and the general notes above apply to each of them. A specific note is added where a known
 difference exists.</p>
-<div id="lm-status">Loading the landmark list…</div>
-<div class="table-wrap" id="lm-wrap" hidden>
-  <table>
-    <thead><tr><th>#</th><th>Landmark</th><th>Place / zone</th><th>Height</th><th>Note</th></tr></thead>
-    <tbody id="lm-body"></tbody>
-  </table>
-</div>
-<noscript><p>The landmark list needs JavaScript. All landmark images in Tiltix are AI-generated artistic
-illustrations that may differ from the real places.</p></noscript>
+      <div id="lm-status">Loading the landmark list…</div>
+      <div class="table-wrap" id="lm-wrap" hidden>
+        <table>
+          <thead><tr><th>#</th><th>Landmark</th><th>Place / zone</th><th>Height</th><th>Note</th></tr></thead>
+          <tbody id="lm-body"></tbody>
+        </table>
+      </div>
+      <noscript><p>The landmark list needs JavaScript. All landmark images in Tiltix are AI-generated artistic illustrations that may differ from the real places.</p></noscript>
+    </section>
 
-<footer>Tiltix — developed by GoldLine Studios, published by GoldLine Developers.</footer>
-</div>
+  </main>
+
+  <footer>
+    <p><span class="brand">Tiltix</span> — developed by GoldLine Studios, published by GoldLine Developers.</p>
+  </footer>
 
 <script>
 /* Reads landmarks.csv (same folder). Columns, in any order, header names:
