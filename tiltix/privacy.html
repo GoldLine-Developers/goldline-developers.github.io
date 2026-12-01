@@ -180,13 +180,48 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
+  .hero.home { padding-top: 48px; }
+  .tagline { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--gold); font-size: clamp(1.3rem, 4vw, 1.7rem); margin: 0 0 14px; }
+  .lead { color: #d9d8e2; max-width: 52ch; margin: 0 auto 26px; font-size: 1.05rem; }
+  .btn { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--bg); background: var(--mint); text-decoration: none; padding: 12px 28px; border-radius: 999px; }
+  .btn:hover { filter: brightness(1.08); }
+  .soon { display: block; margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
+  main.wide { max-width: 900px; }
+  main.wide p, main.wide li { max-width: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; padding: 16px 18px; }
+  .card h3 { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.08rem; margin: 0 0 6px; }
+  .card p { margin: 0; font-size: 0.93rem; color: #cfd0dc; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; padding: 16px 18px; margin: 0; max-width: none; }
+  .steps li::before { content: counter(s); display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--gold); color: var(--bg); font-family: 'Baloo 2', sans-serif; font-weight: 800; margin-bottom: 8px; }
+  .steps strong { display: block; font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; margin-bottom: 4px; }
+  .steps span { color: #cfd0dc; font-size: 0.93rem; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .shots img { height: 380px; width: auto; border-radius: 14px; border: 1px solid var(--panel-line); flex: 0 0 auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { border: 1px solid var(--panel-line); border-radius: 999px; padding: 8px 18px; text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 600; color: var(--text); }
+  .links a:hover { border-color: var(--mint); color: var(--mint); }
+  .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--panel-line); vertical-align: top; color: #d9d8e2; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; font-family: 'Baloo 2', sans-serif; }
+  tr:last-child td { border-bottom: none; }
+  #lm-status { color: var(--muted); font-size: 0.9rem; margin: 8px 0; }
+  main.wide-table { max-width: 900px; }
+
+  .topnav { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }
+  .topnav a { white-space: nowrap; padding: 7px 14px; font-size: 0.88rem; }
 </style>
 </head>
 <body>
 
   <nav class="topnav">
-    <a href="privacy-policy.html" class="active">Privacy Policy</a>
-    <a href="terms-of-service.html">Terms of Service</a>
+    <a href="index.html">Home</a>
+    <a href="privacy.html" class="active">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="image-disclaimer.html">Image Disclaimer</a>
   </nav>
 
   <div class="hero">
@@ -199,7 +234,7 @@
     <h1 class="wordmark">Tiltix</h1>
     <p class="doc-title">Privacy Policy</p>
     <div class="meta-line">
-      <span>Effective date: [Sep 27, 2026]</span>
+      <span>Effective date: December 01, 2026</span>
       <span>·</span>
       <span>By GoldLine Studios</span>
     </div>
@@ -209,63 +244,81 @@
 
     <section>
       <h2><span class="marker"></span>What this covers</h2>
-      <p>This policy explains what information Tiltix collects, how it's used, and the choices you have. Tiltix is built to run entirely on your device — there's no account to create and no personal profile stored anywhere but your phone.</p>
-    </section>
+      <p>This policy explains what information Tiltix collects, how it is used, and the choices you have. Tiltix can be played without creating an account. Your progress is stored on your device, and a few optional or automatic services (ads, Google Play Games, analytics and crash reports, and purchases) are provided by Google, as described below.</p>
 
-    <section>
-      <h2><span class="marker"></span>Information we don't collect</h2>
-      <p>Tiltix does not require sign-up, does not ask for your name, email, or phone number, and does not operate any server or cloud database of its own. Your gameplay data — high scores, settings, and progress — is stored locally on your device using local storage (Hive) and is never transmitted to us.</p>
-      <div class="callout">
-        <strong>In short:</strong> we don't have a database of players, because we don't run one.
-      </div>
     </section>
-
     <section>
-      <h2><span class="marker"></span>Information collected automatically</h2>
-      <p>Tiltix displays ads through Google AdMob to keep the game free to play. To do this, Google's AdMob SDK may automatically collect certain information from your device, including:</p>
+      <h2><span class="marker"></span>Information stored on your device</h2>
+      <p>Tiltix saves the following on your device, using local storage (Hive): your high scores, settings, tutorial progress, the number of games you have played, the landmark images you have unlocked, your Tiltix Pro status, and any bonus lives you have bought or earned. We do not operate a server or database of players, and this local data is not sent to us.</p>
+      <p>If Android backup is turned on for your phone, Android may back up this local data to your Google account and restore it on a new device. That is controlled by your device and by Google, and we cannot see or access it. Uninstalling Tiltix, or clearing its data, removes the local data from your device.</p>
+
+      <div class="callout"><strong>In short:</strong> we do not have our own database of players, and we do not ask for your name, email address or phone number.</div>
+    </section>
+    <section>
+      <h2><span class="marker"></span>Google Play Games (optional)</h2>
+      <p>Tiltix uses Google Play Games Services for optional online leaderboards. If you sign in, or if you have signed in before and the game signs you in automatically, Tiltix sends your best <strong>3D</strong> scores for the Easy, Medium and Hard difficulties to the Google Play Games leaderboards. 2D scores are never sent; they stay on your device.</p>
+      <p>Other players can see your Play Games name, profile picture and score on the leaderboards, depending on your Play Games profile settings. Google processes this data under its own policies. You can sign out or change your profile and visibility settings in the Google Play Games app. To ask us to look into the removal of a score, contact us at the address below. Playing without signing in is always possible.</p>
+
+    </section>
+    <section>
+      <h2><span class="marker"></span>Advertising (Google AdMob)</h2>
+      <p>Tiltix shows ads through Google AdMob, including optional rewarded ads that you can watch to continue a run or to earn bonus lives. To do this, the AdMob SDK may automatically collect and process, in Google's systems:</p>
       <ul>
         <li>Advertising identifier (such as your Android Advertising ID)</li>
-        <li>Device information (device model, operating system version)</li>
-        <li>Approximate location (derived from IP address, not precise GPS)</li>
-        <li>App usage data related to ad requests and interactions</li>
+        <li>Device information (model, operating system version)</li>
+        <li>Approximate location (derived from your IP address, not precise GPS)</li>
+        <li>Information about ad requests and interactions</li>
       </ul>
-      <p>This information is collected and processed by Google, not stored by us. It's used to serve and measure ads, and in some cases to personalize which ads you see.</p>
-    </section>
+      <p>This information is collected and processed by Google, not stored by us. It is used to serve and measure ads and, where you allow it, to personalise them.</p>
 
+    </section>
+    <section>
+      <h2><span class="marker"></span>Analytics and crash reports (Google Firebase)</h2>
+      <p>In the released app, Tiltix uses <strong>Firebase Analytics</strong> to understand how the game is used (for example screens opened, runs started and ended, difficulty and view chosen, and the number of blocks reached) and <strong>Firebase Crashlytics</strong> to receive crash and error reports so that we can fix problems. These services may collect your app version, device model, operating system version, approximate location from your IP address, an app installation identifier and, for analytics, an advertising identifier. Crash reports include technical details such as the error and where it happened in the app, not your name or contact details. Where the law requires your consent (for example in the EEA, the UK and Switzerland), analytics is used only after you give it.</p>
+
+    </section>
+    <section>
+      <h2><span class="marker"></span>Purchases (Google Play Billing)</h2>
+      <p>Tiltix offers optional in-app purchases: Tiltix Pro (a one-time purchase) and packs of bonus lives. Payments are handled entirely by Google Play. We do not receive or store your card or payment details; Google Play tells the app which purchases you own. Tiltix Pro is linked to your Google Play account and can be restored from it. Bonus lives are stored on your device and may not be recoverable if you uninstall the game, clear its data or change device, unless Android backup restores them.</p>
+
+    </section>
     <section>
       <h2><span class="marker"></span>Third-party services</h2>
-      <p>Tiltix uses the following third-party service:</p>
+      <p>Tiltix uses the following services, each governed by its own privacy policy:</p>
       <ul>
-        <li><strong>Google AdMob</strong> — for displaying advertisements. Google's own privacy policy governs how it handles this data: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+        <li><strong>Google AdMob</strong> and Google's user messaging platform (ads and consent)</li>
+        <li><strong>Google Play Games Services</strong> (optional leaderboards)</li>
+        <li><strong>Google Firebase</strong> Analytics and Crashlytics (analytics and crash reports)</li>
+        <li><strong>Google Play Billing</strong> (purchases)</li>
       </ul>
-      <p>If a future update adds Google Play Games Services (for optional leaderboards), this policy will be updated to reflect it before that feature is released, and using it will remain entirely optional.</p>
-    </section>
+      <p>Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Google may process data in countries other than your own.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Your choices</h2>
-      <p>You can limit ad personalization at any time through your device settings:</p>
       <ul>
-        <li><strong>Android:</strong> Settings → Google → Ads → Opt out of Ads Personalization, or reset your advertising ID from the same screen.</li>
+        <li><strong>Ads:</strong> on Android, go to Settings → Google → Ads to opt out of ads personalisation or reset your advertising ID.</li>
+        <li><strong>Consent:</strong> if you are in the EEA, the UK or Switzerland, Tiltix shows a consent screen the first time you open the app. You can change your choice by clearing the app's data or by reinstalling the app.</li>
+        <li><strong>Play Games:</strong> you can use Tiltix without signing in, and you can sign out or manage your profile in the Google Play Games app.</li>
+        <li><strong>Local data:</strong> uninstalling Tiltix or clearing its data removes the game data stored on your device.</li>
       </ul>
-      <p>If you're located in the European Economic Area, the UK, or Switzerland, Tiltix will show a consent screen the first time you open the app, letting you choose whether to allow personalized ads. You can change this choice at any time by clearing the app's data or reinstalling it.</p>
-      <p>Uninstalling Tiltix removes all locally stored game data (scores, settings) from your device, since nothing is backed up elsewhere.</p>
-    </section>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Children's privacy</h2>
-      <p>Tiltix is intended for a general audience aged 13 and older and is not designed for or directed at children under 13. We do not knowingly collect personal information from children under 13.</p>
-    </section>
+      <p>Tiltix is intended for a general audience aged 13 and older and is not designed for or directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided information through the game, please contact us.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Changes to this policy</h2>
-      <p>We may update this policy as Tiltix evolves — for example, if a future version adds optional online features. Material changes will be reflected here with an updated effective date.</p>
-    </section>
+      <p>We may update this policy as Tiltix changes, for example when a feature is added. We will publish the updated policy here with a new effective date.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Contact us</h2>
-      <p>Questions about this policy? Reach us at <a href="mailto:[getgoldline@gmail.com]">[getgoldline@gmail.com]</a>.</p>
-    </section>
+      <p>Questions about this policy or a removal request? Email us at <a href="mailto:getgoldline@gmail.com">getgoldline@gmail.com</a>.</p>
 
+    </section>
   </main>
 
   <footer>
