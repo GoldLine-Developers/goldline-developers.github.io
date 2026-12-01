@@ -58,8 +58,8 @@
 
   .topnav a.active {
     color: var(--bg);
-    background: var(--violet);
-    border-color: var(--violet);
+    background: var(--mint);
+    border-color: var(--mint);
   }
 
   .topnav a:not(.active):hover { color: var(--text); border-color: var(--muted); }
@@ -84,10 +84,10 @@
     border-radius: 5px;
   }
 
-  .stack .b1 { width: 92px; background: var(--violet); }
-  .stack .b2 { width: 78px; background: var(--mint); transform: translateX(-6px); }
-  .stack .b3 { width: 64px; background: var(--gold); transform: translateX(8px); }
-  .stack .b4 { width: 46px; background: var(--coral); transform: translateX(-10px) rotate(3deg); }
+  .stack .b1 { width: 92px; background: var(--coral); }
+  .stack .b2 { width: 78px; background: var(--gold); transform: translateX(6px); }
+  .stack .b3 { width: 64px; background: var(--mint); transform: translateX(-8px); }
+  .stack .b4 { width: 46px; background: var(--violet); transform: translateX(10px) rotate(-3deg); }
 
   h1.wordmark {
     font-family: 'Baloo 2', sans-serif;
@@ -140,10 +140,10 @@
     margin: 0 0 14px;
   }
 
-  section:nth-of-type(4n+1) h2 .marker { background: var(--violet); }
-  section:nth-of-type(4n+2) h2 .marker { background: var(--mint); }
-  section:nth-of-type(4n+3) h2 .marker { background: var(--gold); }
-  section:nth-of-type(4n+4) h2 .marker { background: var(--coral); }
+  section:nth-of-type(4n+1) h2 .marker { background: var(--coral); }
+  section:nth-of-type(4n+2) h2 .marker { background: var(--gold); }
+  section:nth-of-type(4n+3) h2 .marker { background: var(--mint); }
+  section:nth-of-type(4n+4) h2 .marker { background: var(--violet); }
 
   p, li { color: #d9d8e2; max-width: 62ch; }
 
@@ -153,7 +153,7 @@
   .callout {
     background: var(--panel);
     border: 1px solid var(--panel-line);
-    border-left: 3px solid var(--violet);
+    border-left: 3px solid var(--mint);
     border-radius: 10px;
     padding: 16px 18px;
     margin-top: 16px;
@@ -180,13 +180,48 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
+  .hero.home { padding-top: 48px; }
+  .tagline { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--gold); font-size: clamp(1.3rem, 4vw, 1.7rem); margin: 0 0 14px; }
+  .lead { color: #d9d8e2; max-width: 52ch; margin: 0 auto 26px; font-size: 1.05rem; }
+  .btn { display: inline-block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--bg); background: var(--mint); text-decoration: none; padding: 12px 28px; border-radius: 999px; }
+  .btn:hover { filter: brightness(1.08); }
+  .soon { display: block; margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
+  main.wide { max-width: 900px; }
+  main.wide p, main.wide li { max-width: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; padding: 16px 18px; }
+  .card h3 { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.08rem; margin: 0 0 6px; }
+  .card p { margin: 0; font-size: 0.93rem; color: #cfd0dc; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; padding: 16px 18px; margin: 0; max-width: none; }
+  .steps li::before { content: counter(s); display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--gold); color: var(--bg); font-family: 'Baloo 2', sans-serif; font-weight: 800; margin-bottom: 8px; }
+  .steps strong { display: block; font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; margin-bottom: 4px; }
+  .steps span { color: #cfd0dc; font-size: 0.93rem; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .shots img { height: 380px; width: auto; border-radius: 14px; border: 1px solid var(--panel-line); flex: 0 0 auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { border: 1px solid var(--panel-line); border-radius: 999px; padding: 8px 18px; text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 600; color: var(--text); }
+  .links a:hover { border-color: var(--mint); color: var(--mint); }
+  .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--panel-line); vertical-align: top; color: #d9d8e2; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; font-family: 'Baloo 2', sans-serif; }
+  tr:last-child td { border-bottom: none; }
+  #lm-status { color: var(--muted); font-size: 0.9rem; margin: 8px 0; }
+  main.wide-table { max-width: 900px; }
+
+  .topnav { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }
+  .topnav a { white-space: nowrap; padding: 7px 14px; font-size: 0.88rem; }
 </style>
 </head>
 <body>
 
   <nav class="topnav">
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms-of-service.html" class="active">Terms of Service</a>
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html" class="active">Terms of Service</a>
+    <a href="image-disclaimer.html">Image Disclaimer</a>
   </nav>
 
   <div class="hero">
@@ -199,7 +234,7 @@
     <h1 class="wordmark">Tiltix</h1>
     <p class="doc-title">Terms of Service</p>
     <div class="meta-line">
-      <span>Effective date: [Sep 27, 2026]</span>
+      <span>Effective date: December 01, 2026</span>
       <span>·</span>
       <span>By GoldLine Studios</span>
     </div>
@@ -209,58 +244,73 @@
 
     <section>
       <h2><span class="marker"></span>Agreement to terms</h2>
-      <p>By downloading, installing, or playing Tiltix ("the game"), you agree to these Terms of Service. If you don't agree, please don't use the game. Tiltix is developed by GoldLine Studios and published under the GoldLine Developers account on Google Play. Tiltix is intended for players aged 13 and older.</p>
-    </section>
+      <p>By downloading, installing or playing Tiltix ("the game"), you agree to these Terms of Service. If you do not agree, please do not use the game. Tiltix is developed by GoldLine Studios and published under the GoldLine Developers account on Google Play. Tiltix is intended for players aged 13 and older.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>License to use the game</h2>
       <p>We grant you a personal, non-exclusive, non-transferable, revocable license to install and play Tiltix on devices you own or control, for personal, non-commercial entertainment purposes only.</p>
       <p>You may not:</p>
       <ul>
-        <li>Copy, modify, reverse-engineer, or redistribute the game or any part of it</li>
+        <li>Copy, modify, reverse-engineer or redistribute the game or any part of it</li>
         <li>Use the game for any unlawful purpose</li>
-        <li>Attempt to interfere with the game's ads, in-app purchase system, or normal operation</li>
+        <li>Interfere with the game's ads, purchases, leaderboards or normal operation</li>
+        <li>Use cheats, modified versions of the game, automation or other means to gain an unfair advantage</li>
       </ul>
-    </section>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Ads and purchases</h2>
-      <p>Tiltix is free to play and supported by advertising through Google AdMob. Some versions of the game may offer optional in-app purchases (such as removing ads or unlocking cosmetic content) through Google Play's billing system. All purchases are final and subject to Google Play's own refund policies, which we don't control.</p>
-      <div class="callout">
-        <strong>No real-money gambling:</strong> any in-game currency, scores, or unlockable content have no real-world monetary value and cannot be exchanged for cash.
-      </div>
-    </section>
+      <p>Tiltix is free to play and supported by advertising through Google AdMob. You can watch optional rewarded ads to continue a run or to earn bonus lives.</p>
+      <p>Tiltix also offers optional in-app purchases through Google Play's billing system:</p>
+      <ul>
+        <li><strong>Tiltix Pro</strong> (one-time purchase): no ads (rewarded ads are still available), extra repair slots and a one-time repair token each game, Pro Lives each run, all landmark images unlocked in the gallery, and image downloads. The features of Tiltix Pro may be improved or adjusted over time.</li>
+        <li><strong>Bonus lives</strong> (packs you can buy): lives you can use to continue a run. They are stored on your device and are used up when you use them.</li>
+      </ul>
+      <p>All purchases are final and subject to Google Play's refund policies, which we do not control. Tiltix Pro can be restored from your Google Play account. Because bonus lives are stored on your device, they may be lost if you uninstall the game, clear its data or change device, unless your Android backup restores them. We cannot restore lives that are lost this way.</p>
+      <p><strong>No real-money gambling:</strong> in-game lives, scores and unlockable content have no real-world monetary value and cannot be exchanged for cash.</p>
 
+    </section>
     <section>
-      <h2><span class="marker"></span>Your content and data</h2>
-      <p>Tiltix stores your scores and settings locally on your device only. We don't host player accounts or a central database, so we can't recover your progress if you uninstall the game or switch devices, unless a future update adds optional cloud sync — which, if introduced, will be covered under an updated version of these terms.</p>
-    </section>
+      <h2><span class="marker"></span>Online leaderboards</h2>
+      <p>If you sign in with Google Play Games, your best 3D scores for the Easy, Medium and Hard difficulties are sent to the Google Play Games leaderboards and are shown to other players with your Play Games name and profile picture. 2D scores stay on your device. We may remove or reset scores or leaderboards that we believe were obtained by cheating, tampering or other unfair means, and leaderboards may be changed or closed at any time. Leaderboards are provided by Google Play Games Services and are subject to Google's terms.</p>
 
+    </section>
+    <section>
+      <h2><span class="marker"></span>Your data and progress</h2>
+      <p>Tiltix stores your scores, settings, unlocked images, games played and bonus lives on your device. We do not host player accounts, so we cannot recover your progress or your bonus lives if you uninstall the game, clear its data or switch devices, except where Android backup or Google Play (for Tiltix Pro) restores them. See our Privacy Policy for how data is handled.</p>
+
+    </section>
+    <section>
+      <h2><span class="marker"></span>Landmark images and gallery</h2>
+      <p>The landmark images in Tiltix are AI-generated artistic illustrations, not photographs of the real places. Some landmark images become available only after you have played a number of games, and Tiltix Pro unlocks all landmark images in the gallery. We may change, replace or remove images and the availability of any image or download at any time. Your use of any image, including saving, sharing or publishing it, is governed by our <a href="image-disclaimer.html">Image Disclaimer</a> and is entirely at your own risk.</p>
+
+    </section>
     <section>
       <h2><span class="marker"></span>Intellectual property</h2>
-      <p>Tiltix, including its name, design, artwork, and code, is the property of GoldLine Studios / GoldLine Developers. All rights not expressly granted to you under this license are reserved.</p>
-    </section>
+      <p>Tiltix, including its name, design, artwork and code, is the property of GoldLine Studios and GoldLine Developers. All rights not expressly granted to you under this license are reserved. Names, places and marks of real landmarks belong to their respective owners and are not owned by or endorsed by us.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Disclaimer and limitation of liability</h2>
-      <p>Tiltix is provided "as is," without warranties of any kind, express or implied. We don't guarantee the game will be uninterrupted, error-free, or compatible with every device. To the fullest extent permitted by law, GoldLine Studios and GoldLine Developers are not liable for any indirect, incidental, or consequential damages arising from your use of the game.</p>
-    </section>
+      <p>Tiltix is provided "as is", without warranties of any kind, express or implied. We do not guarantee that the game will be uninterrupted, error-free or compatible with every device, or that scores, progress, purchases or unlocked content will never be lost. To the fullest extent permitted by law, GoldLine Studios and GoldLine Developers are not liable for any indirect, incidental or consequential damages arising from your use of the game.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Changes to the game or these terms</h2>
-      <p>We may update Tiltix (new features, modes, or fixes) and these Terms of Service from time to time. Continued use of the game after an update means you accept the revised terms.</p>
-    </section>
+      <p>We may update Tiltix (new features, modes or fixes) and these Terms of Service from time to time. Continued use of the game after an update means you accept the revised terms. We may also suspend or end access to the game or to online features.</p>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Governing law</h2>
       <p>These terms are governed by the laws of India, without regard to conflict-of-law principles.</p>
-    </section>
 
+    </section>
     <section>
       <h2><span class="marker"></span>Contact us</h2>
-      <p>Questions about these terms? Reach us at <a href="mailto:[getgoldline@gmail.com]">[getgoldline@gmail.com]</a>.</p>
-    </section>
+      <p>Questions about these terms? Email us at <a href="mailto:getgoldline@gmail.com">getgoldline@gmail.com</a>.</p>
 
+    </section>
   </main>
 
   <footer>
